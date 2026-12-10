@@ -1,0 +1,1423 @@
+/*--------------------------------------------------------------
+# Navigations One - Pamong Budaya FINAL (DEVELOPED)
+# Ditambahkan: Mobile Menu (full-screen dropdown), Animasi, Responsivitas
+--------------------------------------------------------------*/
+
+/* =============================================================
+   HEADER
+============================================================= */
+
+.main-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+
+  transition: all 300ms ease;
+
+  z-index: 9999;
+}
+
+
+/* Top header bawaan Pitoon tidak digunakan */
+.main-header__top {
+  display: none;
+}
+
+
+/* =============================================================
+   MAIN NAVBAR
+============================================================= */
+
+.main-menu {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+
+  background-color: #061220;
+
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+
+  transition: box-shadow 300ms ease, background-color 300ms ease;
+
+  z-index: 100;
+}
+
+
+.main-menu__wrapper {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+
+  background-color: #061220;
+
+  z-index: 1;
+}
+
+
+.main-menu__wrapper-bg {
+  position: absolute;
+
+  inset: 0;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+
+/* =============================================================
+   NAVBAR GRID
+============================================================= */
+
+.main-menu__wrapper-inner {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(270px, 1fr)
+    auto
+    minmax(220px, 1fr);
+
+  align-items: center;
+
+  width: 100%;
+  height: 74px;
+
+  margin: 0;
+
+  padding: 0 48px;
+
+  box-shadow: none;
+}
+
+
+/* =============================================================
+   LEFT BRAND
+============================================================= */
+
+.main-menu__left {
+  display: flex;
+
+  align-items: center;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+.main-menu__logo {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+.main-menu__logo a {
+  display: flex;
+
+  align-items: center;
+
+  gap: 11px;
+
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+}
+
+
+/* Logo */
+.main-menu__logo img {
+  display: block;
+
+  width: auto;
+  height: 47px;
+
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+
+  transition: transform 300ms ease;
+}
+
+.main-menu__logo a:hover img {
+  transform: scale(1.04);
+}
+
+
+/* Separator emas */
+.main-menu__logo a::after {
+  content: "";
+
+  display: block;
+
+  width: 1px;
+  height: 36px;
+
+  margin-left: 4px;
+
+  background-color: rgba(201, 162, 39, 0.68);
+
+  flex-shrink: 0;
+}
+
+
+/* =============================================================
+   BRAND TEXT
+============================================================= */
+
+.brand-text {
+  display: flex;
+
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 2px;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+.brand-text span {
+  margin: 0;
+  padding: 0;
+
+  color: rgba(255, 255, 255, 0.62);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.15;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+
+.brand-text strong {
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  letter-spacing: -0.01em;
+}
+
+
+/* =============================================================
+   CENTER MENU
+============================================================= */
+
+.main-menu__main-menu-box {
+  display: block;
+
+  justify-self: center;
+
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =============================================================
+   MENU LIST
+============================================================= */
+
+.main-menu .main-menu__list,
+.stricky-header .main-menu__list {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0;
+
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+
+/* =============================================================
+   MENU ITEM
+============================================================= */
+
+.main-menu .main-menu__list > li,
+.stricky-header .main-menu__list > li {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+
+/* Hapus margin bawaan Pitoon */
+.main-menu .main-menu__list > li + li,
+.stricky-header .main-menu__list > li + li {
+  margin-left: 0;
+}
+
+
+/* =============================================================
+   MENU LINK
+============================================================= */
+
+.main-menu .main-menu__list > li > a,
+.stricky-header .main-menu__list > li > a {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  height: 74px;
+
+  margin: 0;
+
+  padding: 0 26px;
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1;
+
+  letter-spacing: 0;
+
+  white-space: nowrap;
+
+  text-shadow: none;
+
+  text-decoration: none;
+
+  transition:
+    color 220ms ease,
+    text-shadow 220ms ease;
+}
+
+
+/* =============================================================
+   ACTIVE UNDERLINE
+============================================================= */
+
+.main-menu .main-menu__list > li > a::after,
+.stricky-header .main-menu__list > li > a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 26px;
+  right: 26px;
+  bottom: 0;
+
+  height: 2px;
+
+  border-radius: 2px 2px 0 0;
+
+  background-color: #c9a227;
+
+  box-shadow: 0 -2px 8px rgba(201, 162, 39, 0.40);
+
+  transform: scaleX(0);
+
+  transform-origin: center;
+
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* Hover */
+.main-menu .main-menu__list > li:hover > a,
+.stricky-header .main-menu__list > li:hover > a {
+  color: #e0bd55;
+
+  text-shadow: none;
+}
+
+.main-menu .main-menu__list > li:hover > a::after,
+.stricky-header .main-menu__list > li:hover > a::after {
+  transform: scaleX(1);
+}
+
+
+/* Active */
+.main-menu .main-menu__list > li.current > a,
+.main-menu .main-menu__list > li.active > a,
+.stricky-header .main-menu__list > li.current > a,
+.stricky-header .main-menu__list > li.active > a {
+  color: #c9a227;
+
+  font-weight: 700;
+
+  text-shadow: 0 0 9px rgba(201, 162, 39, 0.22);
+}
+
+
+.main-menu .main-menu__list > li.current > a::after,
+.main-menu .main-menu__list > li.active > a::after,
+.stricky-header .main-menu__list > li.current > a::after,
+.stricky-header .main-menu__list > li.active > a::after {
+  transform: scaleX(1);
+}
+
+
+/* =============================================================
+   DROPDOWN ARROW
+============================================================= */
+
+.main-menu .main-menu__list > li.dropdown > a::before,
+.stricky-header .main-menu__list > li.dropdown > a::before {
+  content: "";
+
+  width: 0;
+  height: 0;
+
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid currentColor;
+
+  opacity: 0.65;
+
+  transform: translateY(1px);
+
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease;
+}
+
+
+.main-menu .main-menu__list > li.dropdown:hover > a::before,
+.stricky-header .main-menu__list > li.dropdown:hover > a::before {
+  opacity: 1;
+
+  transform:
+    translateY(1px)
+    rotate(180deg);
+}
+
+
+/* =============================================================
+   DROPDOWN MENU
+============================================================= */
+
+.main-menu .main-menu__list > li > ul,
+.main-menu .main-menu__list > li > ul > li > ul,
+.stricky-header .main-menu__list > li > ul,
+.stricky-header .main-menu__list > li > ul > li > ul {
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  display: flex;
+
+  flex-direction: column;
+  align-items: stretch;
+
+  min-width: 225px;
+
+  margin: 0;
+  padding: 7px 0;
+
+  background-color: #ffffff;
+
+  border-top: 2px solid #c9a227;
+
+  border-radius: 0 0 8px 8px;
+
+  box-shadow: 0 12px 35px rgba(6, 18, 32, 0.22);
+
+  list-style: none;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(7px)
+    scaleY(0.96);
+
+  transform-origin: top center;
+
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease,
+    transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  z-index: 1000;
+}
+
+
+/* Open dropdown */
+.main-menu .main-menu__list > li:hover > ul,
+.stricky-header .main-menu__list > li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform:
+    translateX(-50%)
+    translateY(0)
+    scaleY(1);
+}
+
+
+/* =============================================================
+   DROPDOWN ITEM
+============================================================= */
+
+.main-menu .main-menu__list > li > ul > li,
+.main-menu .main-menu__list > li > ul > li > ul > li,
+.stricky-header .main-menu__list > li > ul > li,
+.stricky-header .main-menu__list > li > ul > li > ul > li {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+
+.main-menu .main-menu__list > li > ul > li + li,
+.stricky-header .main-menu__list > li > ul > li + li {
+  margin-top: 0;
+
+  border-top: 1px solid #eef0f4;
+}
+
+
+/* Dropdown link */
+.main-menu .main-menu__list > li > ul > li > a,
+.main-menu .main-menu__list > li > ul > li > ul > li > a,
+.stricky-header .main-menu__list > li > ul > li > a,
+.stricky-header .main-menu__list > li > ul > li > ul > li > a {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 12px 20px;
+
+  background-color: transparent;
+
+  color: #0a1f35;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  letter-spacing: 0;
+
+  text-shadow: none;
+
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    padding-left 180ms ease;
+}
+
+
+/* Hapus pseudo bawaan Pitoon */
+.main-menu .main-menu__list > li > ul > li > a::before,
+.main-menu .main-menu__list > li > ul > li > ul > li > a::before,
+.stricky-header .main-menu__list > li > ul > li > a::before,
+.stricky-header .main-menu__list > li > ul > li > ul > li > a::before {
+  display: none;
+}
+
+
+/* Dropdown hover */
+.main-menu .main-menu__list > li > ul > li:hover > a,
+.main-menu .main-menu__list > li > ul > li > ul > li:hover > a,
+.stricky-header .main-menu__list > li > ul > li:hover > a,
+.stricky-header .main-menu__list > li > ul > li > ul > li:hover > a {
+  padding-left: 25px;
+
+  background-color: #f7f8fa;
+
+  color: #9a7a18;
+
+  text-shadow: none;
+}
+
+
+/* =============================================================
+   SECOND LEVEL DROPDOWN
+============================================================= */
+
+.main-menu .main-menu__list > li > ul > li > ul,
+.stricky-header .main-menu__list > li > ul > li > ul {
+  top: 0;
+
+  left: calc(100% + 1px);
+
+  transform:
+    translateX(0)
+    translateY(0)
+    scaleY(1);
+}
+
+
+.main-menu .main-menu__list > li > ul > li:hover > ul,
+.stricky-header .main-menu__list > li > ul > li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+
+  pointer-events: auto;
+
+  transform:
+    translateX(0)
+    translateY(0)
+    scaleY(1);
+}
+
+
+.sub-menu {
+  box-shadow: 0 12px 35px rgba(6, 18, 32, 0.22);
+}
+
+
+/* =============================================================
+   RIGHT MINISTRY
+============================================================= */
+
+.main-menu__right {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-self: end;
+
+  height: 74px;
+
+  margin: 0;
+  padding: 0;
+}
+
+
+.ministry-brand {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+  justify-content: center;
+
+  height: 74px;
+
+  margin: 0;
+
+  padding-left: 20px;
+
+  text-align: right;
+}
+
+
+/* Separator kanan */
+.ministry-brand::before {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  left: 0;
+
+  width: 1px;
+  height: 38px;
+
+  background-color: rgba(201, 162, 39, 0.68);
+
+  transform: translateY(-50%);
+}
+
+
+/* Kementerian */
+.ministry-brand span {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.56);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  letter-spacing: 0.055em;
+
+  text-transform: uppercase;
+}
+
+
+/* Kebudayaan */
+.ministry-brand strong {
+  margin: 0;
+
+  color: #e0bd55;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* Republik Indonesia */
+.ministry-brand small {
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.46);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 8px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+
+/* =============================================================
+   DISABLE LEGACY ELEMENTS
+============================================================= */
+
+.main-menu__call,
+.main-menu__search-cart-box {
+  display: none;
+}
+
+
+/* =============================================================
+   STICKY HEADER
+============================================================= */
+
+.stricky-header {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 74px;
+
+  background-color: #061220;
+
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.28);
+
+  visibility: hidden;
+
+  transform: translateY(-120%);
+
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 320ms ease;
+
+  z-index: 9999;
+}
+
+
+.stricky-header.main-menu {
+  background-color: #061220;
+}
+
+
+.stricky-header.stricky-fixed {
+  visibility: visible;
+
+  transform: translateY(0);
+}
+
+
+.stricky-header .main-menu__wrapper,
+.stricky-header .main-menu__wrapper-inner {
+  height: 74px;
+}
+
+
+.stricky-header .main-menu__logo {
+  margin: 0;
+  padding: 0;
+}
+
+
+.stricky-header .main-menu__right {
+  margin: 0;
+  padding: 0;
+}
+
+
+/* =============================================================
+   MOBILE TOGGLER (HAMBURGER -> X)
+============================================================= */
+
+.mobile-nav__buttons {
+  display: none;
+}
+
+
+.main-menu .mobile-nav__toggler {
+  position: relative;
+
+  display: none;
+
+  flex-direction: column;
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 5px;
+
+  width: 40px;
+  height: 40px;
+
+  margin: 0;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: #ffffff;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  transition: color 220ms ease;
+}
+
+
+.main-menu .mobile-nav__toggler:hover {
+  color: #e0bd55;
+}
+
+
+/* Custom hamburger lines (opsional, jika toggler dibangun ulang sebagai <button> dengan 3 <span>) */
+.mobile-nav__toggler .bar {
+  display: block;
+
+  width: 22px;
+  height: 2px;
+
+  margin: 0;
+
+  background-color: currentColor;
+
+  border-radius: 2px;
+
+  transition:
+    transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 200ms ease;
+}
+
+.mobile-nav__toggler.is-active .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-nav__toggler.is-active .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-nav__toggler.is-active .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =============================================================
+   MOBILE MENU — FULL-SCREEN DROPDOWN DARI ATAS
+============================================================= */
+
+.mobile-menu-overlay {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: rgba(6, 18, 32, 0.55);
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition:
+    opacity 300ms ease,
+    visibility 300ms ease;
+
+  z-index: 9998;
+}
+
+.mobile-menu-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+.mobile-menu {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+  max-height: 100vh;
+
+  margin: 0;
+
+  padding: 90px 24px 40px;
+
+  background-color: #061220;
+
+  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+
+  overflow-y: auto;
+
+  transform: translateY(-100%);
+
+  transition: transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  z-index: 9999;
+}
+
+.mobile-menu.is-open {
+  transform: translateY(0);
+}
+
+
+.mobile-menu__list {
+  display: flex;
+
+  flex-direction: column;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.mobile-menu__list li {
+  margin: 0;
+  padding: 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-menu__list li:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu__list > li > a {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 4px;
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 16.5px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition: color 200ms ease, padding-left 200ms ease;
+}
+
+.mobile-menu__list > li > a:hover,
+.mobile-menu__list > li.active > a,
+.mobile-menu__list > li.current > a {
+  padding-left: 8px;
+
+  color: #e0bd55;
+}
+
+
+/* Submenu mobile (accordion sederhana) */
+.mobile-menu__list .mobile-submenu {
+  display: none;
+
+  flex-direction: column;
+
+  margin: 0 0 10px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.mobile-menu__list li.mobile-submenu-open > .mobile-submenu {
+  display: flex;
+}
+
+.mobile-menu__list .mobile-submenu > li > a {
+  padding: 12px 4px 12px 18px;
+
+  color: rgba(255, 255, 255, 0.68);
+
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.mobile-menu__list .mobile-submenu > li > a:hover {
+  color: #e0bd55;
+  padding-left: 24px;
+}
+
+
+/* Tombol expand submenu mobile */
+.mobile-submenu-toggle {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  background: transparent;
+  border: none;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  cursor: pointer;
+
+  transition: transform 260ms ease, color 200ms ease;
+}
+
+.mobile-submenu-toggle::before {
+  content: "";
+
+  width: 0;
+  height: 0;
+
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+li.mobile-submenu-open .mobile-submenu-toggle {
+  transform: rotate(180deg);
+
+  color: #c9a227;
+}
+
+
+/* Blok ministry di mobile menu (bawah) */
+.mobile-menu__ministry {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.mobile-menu__ministry span {
+  color: rgba(255, 255, 255, 0.56);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 9px;
+  font-weight: 400;
+
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.mobile-menu__ministry strong {
+  color: #e0bd55;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mobile-menu__ministry small {
+  color: rgba(255, 255, 255, 0.46);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+  font-size: 8px;
+  font-weight: 400;
+}
+
+
+/* Kunci scroll body saat menu mobile terbuka (toggle via JS: body.mobile-menu-active) */
+body.mobile-menu-active {
+  overflow: hidden;
+}
+
+
+/* =============================================================
+   DESKTOP MENENGAH
+============================================================= */
+
+@media (max-width: 1350px) {
+
+  .main-menu__wrapper-inner {
+    grid-template-columns:
+      minmax(235px, 1fr)
+      auto
+      minmax(190px, 1fr);
+
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+
+  .main-menu .main-menu__list > li > a,
+  .stricky-header .main-menu__list > li > a {
+    padding-left: 18px;
+    padding-right: 18px;
+
+    font-size: 14.5px;
+  }
+
+
+  .main-menu .main-menu__list > li > a::after,
+  .stricky-header .main-menu__list > li > a::after {
+    left: 18px;
+    right: 18px;
+  }
+
+
+  .main-menu__logo img {
+    height: 44px;
+  }
+
+
+  .brand-text span {
+    font-size: 9px;
+  }
+
+
+  .brand-text strong {
+    font-size: 14px;
+  }
+
+
+  .ministry-brand strong {
+    font-size: 13px;
+  }
+}
+
+
+/* =============================================================
+   DESKTOP KECIL
+============================================================= */
+
+@media (max-width: 1100px) {
+
+  .main-menu__wrapper-inner {
+    grid-template-columns:
+      210px
+      1fr
+      170px;
+
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+
+  .main-menu .main-menu__list > li > a,
+  .stricky-header .main-menu__list > li > a {
+    padding-left: 11px;
+    padding-right: 11px;
+
+    font-size: 13px;
+  }
+
+
+  .main-menu .main-menu__list > li > a::after,
+  .stricky-header .main-menu__list > li > a::after {
+    left: 11px;
+    right: 11px;
+  }
+
+
+  .main-menu__logo img {
+    height: 41px;
+  }
+
+
+  .brand-text span {
+    font-size: 8px;
+  }
+
+
+  .brand-text strong {
+    font-size: 13px;
+  }
+}
+
+
+/* =============================================================
+   TABLET
+============================================================= */
+
+@media (max-width: 991px) {
+
+  .main-menu,
+  .main-menu__wrapper {
+    height: 66px;
+  }
+
+
+  .main-menu__wrapper-inner {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    height: 66px;
+
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+
+  .main-menu__left,
+  .main-menu__logo,
+  .main-menu__logo a {
+    height: 66px;
+  }
+
+
+  .main-menu__logo img {
+    height: 41px;
+  }
+
+
+  .main-menu__main-menu-box {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    height: 66px;
+
+    margin-left: auto;
+  }
+
+
+  /* Desktop navigation disembunyikan */
+  .main-menu .main-menu__list,
+  .stricky-header .main-menu__list {
+    display: none;
+  }
+
+
+  .main-menu__right {
+    display: none;
+  }
+
+
+  .main-menu .mobile-nav__toggler {
+    display: flex;
+  }
+
+
+  .stricky-header {
+    display: none;
+  }
+
+
+  .mobile-menu {
+    padding-top: 82px;
+  }
+}
+
+
+/* =============================================================
+   MOBILE
+============================================================= */
+
+@media (max-width: 575px) {
+
+  .main-menu,
+  .main-menu__wrapper {
+    height: 62px;
+  }
+
+
+  .main-menu__wrapper-inner {
+    height: 62px;
+
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+
+  .main-menu__left,
+  .main-menu__logo,
+  .main-menu__logo a {
+    height: 62px;
+  }
+
+
+  .main-menu__logo img {
+    height: 37px;
+  }
+
+
+  .brand-text span {
+    font-size: 7.5px;
+  }
+
+
+  .brand-text strong {
+    font-size: 12px;
+  }
+
+
+  .main-menu__logo a::after {
+    display: none;
+  }
+
+
+  .main-menu__main-menu-box {
+    height: 62px;
+  }
+
+
+  .main-menu .mobile-nav__toggler {
+    width: 36px;
+    height: 36px;
+  }
+
+
+  .mobile-menu {
+    padding: 76px 18px 32px;
+  }
+
+  .mobile-menu__list > li > a {
+    font-size: 15px;
+
+    padding: 14px 4px;
+  }
+}
+
+
+/* =============================================================
+   AKSESIBILITAS: MENGHORMATI PREFERS-REDUCED-MOTION
+============================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .main-menu,
+  .main-menu__logo a::after,
+  .main-menu__logo img,
+  .main-menu .main-menu__list > li > a,
+  .main-menu .main-menu__list > li > a::after,
+  .main-menu .main-menu__list > li.dropdown > a::before,
+  .main-menu .main-menu__list > li > ul,
+  .stricky-header,
+  .mobile-nav__toggler .bar,
+  .mobile-menu-overlay,
+  .mobile-menu,
+  .mobile-menu__list > li > a,
+  .mobile-submenu-toggle {
+    transition-duration: 1ms !important;
+  }
+}
